@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lash Academy — Área de Membros & Cursos de Lash Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TELA DE LOGIN / ACESSO POR E-MAIL -->
+  <section id="login-view" class="login-screen active" aria-label="Acesso à Área de Membros">
+    <div class="login-backdrop"></div>
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="brand-mark">LD</div>
+        <div>
+          <span class="brand-eyebrow">ESTÉTICA &amp; ALTA PERFORMANCE</span>
+          <h1 class="brand-title">Lash Academy</h1>
+        </div>
+      </div>
+
+      <p class="login-subtitle">
+        Entre com seu e-mail de aluna para acessar os módulos, aulas práticas, materiais de apoio e acompanhar seu progresso.
+      </p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field-group">
+          <label for="student-name">Seu nome (opcional no 1º acesso)</label>
+          <input type="text" id="student-name" placeholder="Ex.: Ana Clara" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label for="student-email">E-mail da aluna</label>
+          <input type="email" id="student-email" placeholder="aluna@exemplo.com" required autocomplete="email" />
+        </div>
+
+        <button type="submit" class="btn-gold">Acessar Área de Membros</button>
+        <p id="login-feedback" class="login-feedback hidden" role="status"></p>
+      </form>
+
+      <div class="login-demo-box">
+        <span>Acesso rápido para teste:</span>
+        <button type="button" id="demo-login-btn" class="btn-ghost-sm">Entrar como aluna demo</button>
+      </div>
+
+      <p class="login-footnote">
+        Progresso e anotações salvos localmente no navegador (pronto para conectar ao Supabase/Firebase depois).
+      </p>
+    </div>
+  </section>
+
+  <!-- ÁREA DE MEMBROS (LMS) -->
+  <div id="app-view" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark sm">LD</div>
+        <div>
+          <strong>Lash Academy</strong>
+          <small>Portal da Aluna</small>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-meta">
+          <span>Progresso do curso</span>
+          <strong id="sidebar-progress-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebar-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav id="modules-nav" class="modules-nav" aria-label="Módulos do curso"></nav>
+
+      <div class="sidebar-footer">
+        <div class="student-badge">
+          <div id="student-avatar" class="avatar">A</div>
+          <div class="student-info">
+            <strong id="student-display-name">Aluna</strong>
+            <small id="student-display-email">email@exemplo.com</small>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-outline-sm" type="button">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Abrir menu">☰</button>
+          <div>
+            <span id="current-module-tag" class="tag-gold">MÓDULO 01</span>
+            <h2 id="current-lesson-title">Selecione uma aula</h2>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="search-toggle-btn" class="btn-ghost-sm" type="button">Buscar aula</button>
+          <button id="video-config-btn" class="btn-outline-sm" type="button">Configurar vídeo</button>
+          <button id="toggle-complete-btn" class="btn-gold-sm" type="button">Marcar concluída</button>
+        </div>
+      </header>
+
+      <div id="search-bar" class="search-bar hidden">
+        <input type="search" id="lesson-search-input" placeholder="Buscar por módulo, técnica, mapping, retenção..." />
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <section class="workspace">
+        <div class="player-card">
+          <div id="video-embed-container" class="video-frame-wrap hidden"></div>
+          <div class="player-stage" id="player-stage">
+            <div class="player-overlay">
+              <span id="player-duration" class="pill-dark">18 min</span>
+              <h3 id="player-heading">Carregando aula...</h3>
+              <p id="player-caption">Prepare seus materiais e anote os pontos-chave abaixo.</p>
+              <div class="player-actions">
+                <button id="prev-lesson-btn" class="btn-outline-light" type="button">← Aula anterior</button>
+                <button id="next-lesson-btn" class="btn-gold-sm" type="button">Próxima aula →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-tab="resumo" role="tab">Resumo &amp; Técnica</button>
+            <button class="tab-btn" data-tab="materiais" role="tab">Checklist &amp; Materiais</button>
+            <button class="tab-btn" data-tab="notas" role="tab">Minhas Anotações</button>
+            <button class="tab-btn" data-tab="avaliacao" role="tab">Avaliação (Antes/Depois)</button>
+          </div>
+
+          <div class="tab-panels">
+            <div id="tab-resumo" class="tab-panel active">
+              <p id="lesson-description" class="lesson-desc"></p>
+              <ul id="lesson-keypoints" class="keypoints-list"></ul>
+            </div>
+
+            <div id="tab-materiais" class="tab-panel">
+              <p class="panel-hint">Marque os itens que você já separou para praticar este módulo:</p>
+              <div id="lesson-checklist" class="checklist"></div>
+              <div id="lesson-downloads" class="downloads-row"></div>
+            </div>
+
+            <div id="tab-notas" class="tab-panel">
+              <label for="lesson-notes-textarea" class="panel-hint">Anotações pessoais desta aula (salvas automaticamente):</label>
+              <textarea id="lesson-notes-textarea" rows="6" placeholder="Ex.: Testar umidade entre 50-60%, distância de 0,5mm da pálpebra..."></textarea>
+              <div class="notes-footer">
+                <span id="notes-status" class="muted-text">Salvo automaticamente</span>
+              </div>
+            </div>
+
+            <div id="tab-avaliacao" class="tab-panel">
+              <p class="panel-hint">Envie fotos de <strong>antes e depois</strong> desta aula para registrar sua prática e acompanhar o feedback da mentoria.</p>
+              <form id="review-form" class="review-form">
+                <div class="review-uploads">
+                  <div class="upload-box">
+                    <label for="before-photo-input" class="upload-label">Foto Antes (olho natural)</label>
+                    <input type="file" id="before-photo-input" accept="image/*" />
+                    <div id="before-preview" class="photo-preview empty">Sem foto selecionada</div>
+                  </div>
+                  <div class="upload-box">
+                    <label for="after-photo-input" class="upload-label">Foto Depois (mapping / acoplagem)</label>
+                    <input type="file" id="after-photo-input" accept="image/*" />
+                    <div id="after-preview" class="photo-preview empty">Sem foto selecionada</div>
+                  </div>
+                </div>
+
+                <div class="review-meta-grid">
+                  <div class="field-group">
+                    <label for="review-technique">Técnica / Mapping aplicado</label>
+                    <input type="text" id="review-technique" placeholder="Ex.: Volume Brasileiro 0.07, efeito Esquilo" />
+                  </div>
+                  <div class="field-group">
+                    <label for="review-humidity">Umidade / Adesivo (opcional)</label>
+                    <input type="text" id="review-humidity" placeholder="Ex.: 55% · retenção 1,5s" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="review-notes">Observações para avaliação</label>
+                  <textarea id="review-notes" rows="3" placeholder="Ex.: Dúvida na transição do canto interno e direção dos fios..."></textarea>
+                </div>
+
+                <div class="review-actions">
+                  <span id="review-status" class="muted-text">Imagens comprimidas localmente para caber no navegador.</span>
+                  <button type="submit" class="btn-gold-sm">Enviar para avaliação</button>
+                </div>
+              </form>
+
+              <div class="review-history-wrap">
+                <h4>Envios desta aula</h4>
+                <div id="review-submissions-list" class="review-submissions-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="info-card">
+            <h4>Resumo da Jornada</h4>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <strong id="stat-completed">0/0</strong>
+                <span>Aulas concluídas</span>
+              </div>
+              <div class="stat-box">
+                <strong id="stat-modules">0/0</strong>
+                <span>Módulos completos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h4>Certificado de Conclusão</h4>
+            <p class="muted-text">Complete 100% das aulas para liberar sua prévia de certificado.</p>
+            <button id="certificate-btn" class="btn-outline-sm full-width" type="button" disabled>
+              Ver Certificado (bloqueado)
+            </button>
+          </div>
+
+          <div class="info-card">
+            <h4>Status da Plataforma</h4>
+            <ul class="mini-list">
+              <li>Embeds ativos: YouTube, Vimeo e Panda Video</li>
+              <li>Adaptador de Auth pronto (<code>auth-config.js</code>)</li>
+              <li>Avaliação Antes/Depois ativa por aula</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DE CERTIFICADO -->
+  <div id="certificate-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cert-title">
+    <div class="modal-card">
+      <button id="close-cert-btn" class="modal-close" aria-label="Fechar">✕</button>
+      <span class="tag-gold">CERTIFICADO DE CONCLUSÃO</span>
+      <h3 id="cert-title">Lash Academy — Formação Completa</h3>
+      <p class="muted-text">Certificamos que</p>
+      <div id="cert-student-name" class="cert-name">Aluna</div>
+      <p class="cert-body">
+        concluiu com êxito todos os módulos teóricos, técnicos e de biossegurança da formação em <strong>Lash Design Profissional</strong>.
+      </p>
+      <div class="cert-meta">
+        <span id="cert-email">email@exemplo.com</span>
+        <span id="cert-date"></span>
+      </div>
+      <button id="print-cert-btn" class="btn-gold" type="button">Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURAÇÃO DE VÍDEO -->
+  <div id="video-config-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-card dark-modal">
+      <button id="close-video-modal-btn" class="modal-close" aria-label="Fechar">✕</button>
+      <span class="tag-gold">PLAYER DA AULA</span>
+      <h3 id="video-modal-title">Configurar Vídeo (YouTube / Vimeo / Panda)</h3>
+      <form id="video-config-form" class="login-form">
+        <div class="field-group">
+          <label for="video-provider">Plataforma</label>
+          <select id="video-provider" class="select-input">
+            <option value="none">Sem vídeo (apenas capa/resumo)</option>
+            <option value="youtube">YouTube</option>
+            <option value="vimeo">Vimeo</option>
+            <option value="panda">Panda Video</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="video-source">URL completa ou ID do vídeo</label>
+          <input type="text" id="video-source" placeholder="Ex.: https://youtu.be/... ou ID do Panda/Vimeo" />
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" id="clear-video-btn" class="btn-outline-sm">Remover vídeo</button>
+          <button type="submit" class="btn-gold-sm">Salvar nesta aula</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
